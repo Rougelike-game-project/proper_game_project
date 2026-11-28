@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4pqund3nukl7"]
 
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_0e48y"]
-[ext_resource type="Script" uid="uid://d2im0v0piayct" path="res://gameMaster.gd" id="2_0e48y"]
+[ext_resource type="Script" path="res://game_master.gd" id="2_0e48y"]
 [ext_resource type="Script" uid="uid://cslkd82ndjw7d" path="res://Enemies/Bob.gd" id="3_q6r6c"]
 
 [node name="Node" type="Node" unique_id=1020676352]
