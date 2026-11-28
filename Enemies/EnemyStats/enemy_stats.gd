@@ -1,5 +1,5 @@
 extends Resource
-class_name Stats
+class_name enemy_stats
 
 @export var original_health: float
 @export var original_stamina: float

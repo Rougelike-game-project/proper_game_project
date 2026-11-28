@@ -1,37 +1,37 @@
 extends Node
 
-signal parry_start(start_time)
-signal dodge_start(start_time)
 
 var player: Player
 var enemies: Array = []															#list af all enemies attacking the player
 var enemies_stamina: Array = []													#list that stores enemies stamina for the purpouse of choosing the attacker
 
-var previous_attacker = null													#stores information about which enemy attacked just before(may change to object reference)
+var previous_attacker: Enemy													#stores information about which enemy attacked just before(may change to object reference)
 var repeat_multiplier: float = 3												#determines how likely the enemy will attack in a row
 
 var frame: int = 0																#tells game master what frame of attack the enemy is on
 var elapsed_time: float = 0														#used to get the frame
 
-var attack_in_progress: bool = false 											#used for parry/dodge check
-var attack_just_started: bool = false											#used for frame counting and reseting action_performed at the start of each enemy attack
 var current_attack: Attack														#tells game master what attack the enemy is performing
+var attacking_enemy: Enemy
 
-var action_performed = -1														#stores what you have done and prevents you from spamming parry/dodge
+var encounter: Encounter
+var currentPhase: GameStates.GamePhases
+
+signal phaseChange(newPhase)
+
+
+func _changePhase(newPhase):
+	currentPhase = newPhase
 
 func count_array(array):
 	var count = 0.0
 	for i in array:
 		count = count + i
 	return count>0
-	
-func changePhase():
-	for enemy in enemies:
-		enemy.chengeState()
 
 
 func attack_player():															#based on enemy stamina levels determines which enemy will attack the player and what attack he will use
-	previous_attacker = -1
+	previous_attacker = null
 	enemies_stamina.clear()
 	for enemy in enemies:
 		enemies_stamina.append(max(0, enemy.get_stamina()))
@@ -45,17 +45,8 @@ func attack_player():															#based on enemy stamina levels determines wh
 		var delay = attacker.get_base_delay() / attack[0]
 		await get_tree().create_timer(delay).timeout
 		
-		attack_in_progress = true
-		attack_just_started = true
-		
 		await attacker.make_attack(attack[1])
-		await get_tree().create_timer(attack[1].get_length()*1.0/60).timeout	#later will be deleted possibly
-		
-		attack_in_progress = false
-		
-		if action_performed == -1:
-			print("FAIL")
-			action_performed = -2
+		await get_tree().create_timer(attack[1].get_length()/60).timeout	#later will be deleted possibly
 		
 		previous_attacker = attacker
 		
@@ -66,11 +57,12 @@ func attack_player():															#based on enemy stamina levels determines wh
 			enemies_stamina[enemies_stamina.find(previous_attacker)] *= repeat_multiplier
 				
 	print("NO STAMINA")
-	changePhase()
+	phaseChange.emit(GameStates.GamePhases.PlayerAttack)
 	print("NOW YOU ATTACK")
 	await get_tree().create_timer(2).timeout
 	print("FUCK YOU ATTACK OVER")
-	changePhase()
+	reset_enemies()
+	phaseChange.emit(GameStates.GamePhases.PlayerDefense)
 
 
 func reset_enemies():															#after the end of a turn all enemies that are alive are going to be reset(chances of an attack, stamina, posture(idk about this one))
@@ -79,42 +71,41 @@ func reset_enemies():															#after the end of a turn all enemies that ar
 
 func connect_to_enemies():
 	for enemy in enemies:
-		enemy.attack_signal.connect(_on_enemy_making_an_attack.bind())
+		enemy.attack_signal.connect(_on_enemy_making_an_attack)
 
-func _on_enemy_making_an_attack(time_to_hit, damage):
-	await get_tree().create_timer(int(time_to_hit/60)).timeout
+func _on_enemy_making_an_attack(time_to_hit, damage, enemy):
+	await get_tree().create_timer(time_to_hit/60).timeout
+	attacking_enemy = enemy
 	player.compare_states(damage)
 
-# Called when the node enters the scene tree for the first time.
+func _player_reaction(effects):
+	pass
+
 func _ready() -> void:
-	enemies.append(Bob.new())
-	enemies.append(Bob.new())
+	player = Player.new()
+	
+	player.dodge.connect(_player_reaction)
+	player.block.connect(_player_reaction)
+	player.parry.connect(_player_reaction)
+	player.perfrctParry.connect(_player_reaction)
+	player.idle.connect(_player_reaction)
+	
+	
+	encounter = Encounter.new([Bob])
+	enemies = encounter.getEnemies()
+	connect_to_enemies()
+	
+	phaseChange.connect(player.inputHandler._changeGamePhase)
+	phaseChange.connect(self._changePhase)
 	
 	for i in range(2):
 		await attack_player()
-		await reset_enemies()
 		print("===========")
 		await get_tree().create_timer(5).timeout
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_pressed("dodge") and action_performed== -1:
-		print("You try to DODGE")
-	
-	if Input.is_action_pressed("parry") and action_performed== -1:
-		print("You try to PARRY")
-		if attack_in_progress:
-			if current_attack.check_parry(frame) == -1:
-				print("FAIL")
-				action_performed = 0
-			elif current_attack.check_parry(frame) == 0:
-				print("NORMAL PARRY")
-				action_performed = 3
-			else:
-				print("PERFECT PARRY")
-				action_performed = 4
-
+	pass
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey:

@@ -1,22 +1,20 @@
 extends Object
 class_name Enemy
 
-signal attack_signal(frames_to_hit, damage)
-
-enum enemyStates {ATTACKING, DEFENDING}
-var enemyState: enemyStates
 
 var attack_gap_list: Array 															#list of every possible gap generated at the start of each attack randomly
 var attack_list: Array																#list of every possible attack the enemy has
 var previous_attack: Attack 														#stored last attack the enemy made
 
-@export var stats: Stats															#sored statistics of an enemy
+@export var stats: enemy_stats														#statistics of an enemy
 var current_health: float
 var current_stamina: float
 var current_delay: float
 var current_posture: float
 var current_timings: int
 
+
+signal attack_signal(frames_to_hit, damage, enemy)
 
 
 func calculate_points() -> Array:													#based on calculated cost and factors like current stamina, preference and chance to use an attack this will calculate how much points each attack will get, the one with the most points will become the attack enemy does
@@ -42,6 +40,7 @@ func calculate_points() -> Array:													#based on calculated cost and fact
 	var best_attack = point_list[0]
 	
 	current_stamina -= best_attack[1].calculate_cost(best_attack[0], previous_attack)
+	
 	previous_attack = best_attack[1]
 	
 	best_attack[1].change_chance(-20)
@@ -53,7 +52,7 @@ func calculate_points() -> Array:													#based on calculated cost and fact
 
 
 func make_attack(attack_type):														#this will come from the game master and will make the attacker attack
-	attack_signal.emit(attack_type.get_time_to_hit(), attack_type.get_damage())
+	attack_signal.emit(attack_type.get_time_to_hit(), attack_type.get_damage(), self)
 
 
 func _init() -> void:
@@ -62,7 +61,6 @@ func _init() -> void:
 	current_posture = stats.original_posture
 	current_delay = stats.original_delay
 	current_timings = stats.original_timings
-	enemyState = enemyStates.ATTACKING
 
 func reset_state():																	#at the end of the turn stamina and attack chances will be reset
 	current_stamina = stats.original_stamina
@@ -70,12 +68,8 @@ func reset_state():																	#at the end of the turn stamina and attack c
 	for attack in attack_list:
 		attack.reset_chance()
 
-func chengeState():
-	if enemyState == enemyStates.ATTACKING: enemyState = enemyStates.DEFENDING
-	else: enemyState = enemyStates.ATTACKING
 
 func has_stamina(): return current_stamina > 0
-
 func get_stamina(): return current_stamina
 func get_base_delay(): return current_delay
 func get_attack_gap_list(): return attack_gap_list
