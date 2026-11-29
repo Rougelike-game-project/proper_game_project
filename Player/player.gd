@@ -15,6 +15,8 @@ var current_weapon_stats: weapon_stats
 var elapsed_time: float = 0
 var elapsed_ticks: int = 0
 
+var possible_attacks: Array
+
 
 signal backToIdle()
 
@@ -28,19 +30,22 @@ signal idle()
 
 
 func _init() -> void:
-	inputHandler = InputHandler.new()
-	inputHandler.playerDefense.connect(change_state)
-	inputHandler.connectToPlayer(self)
+	possible_attacks.append(Slam.new())
+	possible_attacks.append(Slash.new())
+	possible_attacks.append(Pierce.new())
+	
+	inputHandler = InputHandler.new(self)
+	inputHandler.playerDefense.connect(_change_state)
 	
 	current_health = player_character_stats.original_health
 	current_stamina = player_character_stats.original_stamina
 
-func change_state(state):
-	if state != playerState and state != GameStates.playerStates.IDLE: playerState = state
-	elif playerState == GameStates.playerStates.PARRY and state == GameStates.playerStates.IDLE: 
-		playerState = state
+func _change_state(newState):
+	if newState != playerState and newState != GameStates.playerStates.IDLE: playerState = newState
+	elif playerState == GameStates.playerStates.PARRY and newState == GameStates.playerStates.IDLE: 
+		playerState = newState
 		print("Just ended blocking")
-	elif state == playerState and state == GameStates.playerStates.PARRY: pass
+	elif newState == playerState and newState == GameStates.playerStates.PARRY: pass
 
 
 func compare_states(damage):

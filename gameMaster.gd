@@ -79,7 +79,11 @@ func _on_enemy_making_an_attack(time_to_hit, damage, enemy):
 	player.compare_states(damage)
 
 func _player_reaction(effects):
-	pass
+	attacking_enemy.player_reaction(effects)
+	
+func _player_attack(attack):
+	print(attack.getName())
+
 
 func _ready() -> void:
 	player = Player.new()
@@ -90,6 +94,7 @@ func _ready() -> void:
 	player.perfrctParry.connect(_player_reaction)
 	player.idle.connect(_player_reaction)
 	
+	player.inputHandler.playerAttack.connect(_player_attack)
 	
 	encounter = Encounter.new([Bob])
 	enemies = encounter.getEnemies()

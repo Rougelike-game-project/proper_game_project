@@ -6,6 +6,7 @@ class_name player_stats
 var original_health: float
 @export
 var original_stamina: float
+
 @export_range(0, 60, 1)
 var dodge_ticks: float
 @export 

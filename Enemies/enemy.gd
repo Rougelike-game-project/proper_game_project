@@ -1,4 +1,4 @@
-extends Object
+extends CharacterBody3D
 class_name Enemy
 
 
@@ -15,6 +15,14 @@ var current_timings: int
 
 
 signal attack_signal(frames_to_hit, damage, enemy)
+
+
+func _init() -> void:
+	current_health = stats.original_health
+	current_stamina = stats.original_stamina
+	current_posture = stats.original_posture
+	current_delay = stats.original_delay
+	current_timings = stats.original_timings
 
 
 func calculate_points() -> Array:													#based on calculated cost and factors like current stamina, preference and chance to use an attack this will calculate how much points each attack will get, the one with the most points will become the attack enemy does
@@ -54,19 +62,15 @@ func calculate_points() -> Array:													#based on calculated cost and fact
 func make_attack(attack_type):														#this will come from the game master and will make the attacker attack
 	attack_signal.emit(attack_type.get_time_to_hit(), attack_type.get_damage(), self)
 
-
-func _init() -> void:
-	current_health = stats.original_health
-	current_stamina = stats.original_stamina
-	current_posture = stats.original_posture
-	current_delay = stats.original_delay
-	current_timings = stats.original_timings
-
 func reset_state():																	#at the end of the turn stamina and attack chances will be reset
 	current_stamina = stats.original_stamina
 	previous_attack = null
 	for attack in attack_list:
 		attack.reset_chance()
+
+
+func player_reaction(effects):
+	print(effects)
 
 
 func has_stamina(): return current_stamina > 0
