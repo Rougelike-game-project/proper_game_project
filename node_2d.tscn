@@ -21,6 +21,8 @@ animations = [{
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1fcjn"]
 size = Vector3(3.1802368, 0.72509766, 0.2821045)
+[ext_resource type="Script" path="res://game_master.gd" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://cslkd82ndjw7d" path="res://Enemies/Bob.gd" id="3_q6r6c"]
 
 [node name="Node" type="Node" unique_id=1020676352]
 
@@ -72,3 +74,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10922241, 0.13745117, 0.028
 shape = SubResource("BoxShape3D_1fcjn")
 
 [connection signal="timeout" from="Node3D/portal/Timer" to="Node3D/portal" method="_on_timer_timeout"]
+script = ExtResource("3_q6r6c")

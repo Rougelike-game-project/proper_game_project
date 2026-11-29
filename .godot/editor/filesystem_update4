@@ -1,5 +1,9 @@
-res://bob_3d.tscn
+res://game_states.gd
+res://Player/inputHandler.gd
+res://encounter.gd
+res://Enemies/enemy.gd
 res://enemy3d.gd
-res://node_2d.tscn
-res://portal.gd
-res://Enemies/Bob.gd
+res://gameMaster.gd
+res://Player/player.gd
+res://Player/characters/player_stats.gd
+res://README.md
