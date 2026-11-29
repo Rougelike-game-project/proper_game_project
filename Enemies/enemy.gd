@@ -14,7 +14,7 @@ var current_posture: float
 var current_timings: int
 
 
-signal attack_signal(frames_to_hit, damage, enemy)
+signal attack_signal(frames_to_hit, damage, enemy)									#signal that enemy is attacking, also references itself to later be affected by player reaction
 
 
 func _init() -> void:
