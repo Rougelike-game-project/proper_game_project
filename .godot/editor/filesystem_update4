@@ -1,9 +1,7 @@
-res://game_states.gd
-res://Player/inputHandler.gd
-res://encounter.gd
+res://Enemies/EnemyStats/BobStats.tres
+res://Enemies/EnemyStats/node_2d.tscn
+res://node_2d.tscn
 res://Enemies/enemy.gd
-res://enemy3d.gd
-res://gameMaster.gd
 res://Player/player.gd
-res://Player/characters/player_stats.gd
-res://README.md
+res://gameMaster.gd
+res://Player/inputHandler.gd

@@ -16,6 +16,7 @@ signal playerAttack(attack)														#sends signal to GameMaster that player
 func _init(player) -> void:
 	connectedPlayer= player
 	playerAttacks = connectedPlayer.possible_attacks
+	playerStateBackToIdle()
 	connectToPlayer()
 
 func connectToPlayer():

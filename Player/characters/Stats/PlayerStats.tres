@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="player_stats" format=3 uid="uid://c4nj0cqqqxqqt"]
+
+[ext_resource type="Curve" uid="uid://bo0wmfa06kdbh" path="res://curves/dodge_curve.tres" id="1_txkqb"]
+[ext_resource type="Script" uid="uid://d0inov53yfwqf" path="res://Player/characters/player_stats.gd" id="2_tkrt5"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("2_tkrt5")
+original_health = 10.0
+original_stamina = 50.0
+dodge_ticks = 29.0
+dodge_curve = ExtResource("1_txkqb")
+metadata/_custom_type_script = "uid://d0inov53yfwqf"
