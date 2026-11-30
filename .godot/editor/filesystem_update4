@@ -1,7 +1,0 @@
-res://Enemies/EnemyStats/BobStats.tres
-res://Enemies/EnemyStats/node_2d.tscn
-res://node_2d.tscn
-res://Enemies/enemy.gd
-res://Player/player.gd
-res://gameMaster.gd
-res://Player/inputHandler.gd
