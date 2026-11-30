@@ -87,6 +87,7 @@ func _player_attack(attack):
 
 func _ready() -> void:
 	player = Player.new()
+	add_child(player)
 	
 	player.dodge.connect(_player_reaction)
 	player.block.connect(_player_reaction)
@@ -103,6 +104,7 @@ func _ready() -> void:
 	phaseChange.connect(player.inputHandler._changeGamePhase)
 	phaseChange.connect(self._changePhase)
 	
+	phaseChange.emit(GameStates.GamePhases.PlayerDefense)
 	for i in range(2):
 		await attack_player()
 		print("===========")

@@ -1,4 +1,4 @@
-extends CharacterBody3D
+extends Object
 class_name Enemy
 
 
