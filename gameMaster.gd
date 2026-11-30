@@ -1,5 +1,5 @@
 extends Node
-
+class_name Game_Master
 
 var player: Player
 var enemies: Array = []															#list af all enemies attacking the player
@@ -85,7 +85,7 @@ func _player_attack(attack):
 	print(attack.getName())
 
 
-func _ready() -> void:
+func start_combat() -> void:
 	player = Player.new()
 	add_child(player)
 	

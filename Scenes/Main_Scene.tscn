@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bvdvkpli5d58p"]
+
+[ext_resource type="Script" uid="uid://6igrh2a52r3h" path="res://Scenes/Scripts/portal.gd" id="3_5p0eq"]
+[ext_resource type="PackedScene" uid="uid://cq1kdcy2ofbo7" path="res://Enemies/bob_3d.tscn" id="4_4y1r4"]
+[ext_resource type="Curve3D" uid="uid://corm8woi5suxg" path="res://Scenes/enemy_line_points_3d.tres" id="4_6bry8"]
+[ext_resource type="Texture2D" uid="uid://erh848q62dq2" path="res://Sprites/PortalTest.png" id="5_6bry8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1fcjn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_6bry8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node" type="Node" unique_id=624767192]
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1140358695]
+
+[node name="Portal" type="Node3D" parent="Node3D" unique_id=86612577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.099639595)
+script = ExtResource("3_5p0eq")
+enemy_scene = ExtResource("4_4y1r4")
+enemy_line = ExtResource("4_6bry8")
+
+[node name="Timer" type="Timer" parent="Node3D/Portal" unique_id=1281049288]
+one_shot = true
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Node3D/Portal" unique_id=618978949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.577402)
+pixel_size = 0.002
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_1fcjn")
+
+[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=142027666]
+transform = Transform3D(0.79170644, 0, 0.6109018, 0, 1, 0, -0.6109018, 0, 0.79170644, 3.7524288, 0.47928292, 3.3940163)
+fov = 75.45896
+
+[node name="Path3D" type="Path3D" parent="Node3D" unique_id=488509720]
+curve = ExtResource("4_6bry8")
+
+[connection signal="timeout" from="Node3D/Portal/Timer" to="Node3D/Portal" method="_on_timer_timeout"]

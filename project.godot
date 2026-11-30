@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="New Game Project"
-run/main_scene="res://node_2d.tscn"
+run/main_scene="res://Scenes/Main_Scene.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -33,6 +33,7 @@ folder_colors={
 "res://Player/": "blue",
 "res://Player/characters/": "green",
 "res://Player/weapons/": "teal",
+"res://Scenes/": "purple",
 "res://addons/": "gray"
 }
 
