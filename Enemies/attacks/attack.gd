@@ -20,7 +20,7 @@ var time_to_hit: int			#in how many frames the attack will colide with the playe
 func calculate_cost(gap_length_modifier: float, previous_attack: Attack) -> float: 						#function to calculate the cost of an attack in stamina
 	if previous_attack == null:
 		return base_cost * gap_length_modifier
-	elif previous_attack.get_script() == self.get_script():
+	elif previous_attack == self:
 		return (base_cost + repeat_cost) * gap_length_modifier
 	else:
 		return (base_cost + from_different_cost) * gap_length_modifier		

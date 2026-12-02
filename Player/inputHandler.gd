@@ -16,6 +16,7 @@ signal playerAttack(attack)														#sends signal to GameMaster that player
 func _init(player) -> void:
 	connectedPlayer= player
 	playerAttacks = connectedPlayer.possible_attacks
+	playerStateBackToIdle()
 	connectToPlayer()
 
 func connectToPlayer():
@@ -28,7 +29,7 @@ func _changeGamePhase(newGamePhase):
 func playerStateBackToIdle():
 	currentPlayerState = GameStates.playerStates.IDLE
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if currentGamePhase == GameStates.GamePhases.PlayerDefense:																	#this pary only happens when player is defending
 		if Input.is_action_pressed("dodge") and currentPlayerState == GameStates.playerStates.IDLE:								#if player is IDLE and clicks dodge he has a DODGE state
 			currentPlayerState = GameStates.playerStates.DODGE

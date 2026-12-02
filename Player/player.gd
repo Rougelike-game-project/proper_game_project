@@ -9,8 +9,8 @@ var current_stamina: float
 var inputHandler: InputHandler													#function that handles player input
 var playerState: GameStates.playerStates = GameStates.playerStates.IDLE			#current player state (used here to determine parry/dodge interaction)
 
-var player_character_stats: player_stats										#statistics of a chosen player character
-var current_weapon_stats: weapon_stats											#statistics of a chosed weapon
+@export var player_character_stats: player_stats										#statistics of a chosen player character
+@export var current_weapon_stats: weapon_stats											#statistics of a chosed weapon
 
 var elapsed_time: float = 0														#used to calculate ticks
 var elapsed_ticks: int = 0														#used to detemine when current player state ands and to determie what type of parry/dodge player will do
@@ -36,6 +36,11 @@ func _init() -> void:
 	
 	inputHandler = InputHandler.new(self)										#creates new InputHandler and connects the needed signals
 	inputHandler.playerDefense.connect(_change_state)
+	add_child(inputHandler)
+	
+	
+	player_character_stats = preload("res://Player/characters/Stats/PlayerStats.tres").duplicate()
+	current_weapon_stats = preload("res://Player/weapons/Stats/weaponStats.tres").duplicate()
 	
 	current_health = player_character_stats.original_health
 	current_stamina = player_character_stats.original_stamina
@@ -47,7 +52,7 @@ func _change_state(newState):
 	elif playerState == GameStates.playerStates.PARRY and newState == GameStates.playerStates.IDLE: 	#changes player state from PARRY to IDLE when player stops holding parry key
 		playerState = newState
 		elapsed_ticks = 0
-		print("Just ended blocking")
+		print("Just stopped blocking")
 	elif newState == playerState and newState == GameStates.playerStates.PARRY: pass					#keeps player state PARRY if parry button is being held
 
 

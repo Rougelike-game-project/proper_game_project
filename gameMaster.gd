@@ -1,5 +1,5 @@
 extends Node
-
+class_name Game_Master
 
 var player: Player
 var enemies: Array = []															#list af all enemies attacking the player
@@ -16,6 +16,8 @@ var attacking_enemy: Enemy
 
 var encounter: Encounter
 var currentPhase: GameStates.GamePhases
+
+var random = RandomNumberGenerator.new()
 
 signal phaseChange(newPhase)
 
@@ -36,11 +38,9 @@ func attack_player():															#based on enemy stamina levels determines wh
 	for enemy in enemies:
 		enemies_stamina.append(max(0, enemy.get_stamina()))
 		
-	var random = RandomNumberGenerator.new()
 	while count_array(enemies_stamina):
 		var attacker = enemies[random.rand_weighted(enemies_stamina)]
 		var attack = attacker.calculate_points()
-		current_attack = attack[1]
 		
 		var delay = attacker.get_base_delay() / attack[0]
 		await get_tree().create_timer(delay).timeout
@@ -56,10 +56,10 @@ func attack_player():															#based on enemy stamina levels determines wh
 		if previous_attacker != null:
 			enemies_stamina[enemies_stamina.find(previous_attacker)] *= repeat_multiplier
 				
-	print("NO STAMINA")
+	print("NO ENEMY STAMINA")
 	phaseChange.emit(GameStates.GamePhases.PlayerAttack)
 	print("NOW YOU ATTACK")
-	await get_tree().create_timer(2).timeout
+	await get_tree().create_timer(10).timeout
 	print("FUCK YOU ATTACK OVER")
 	reset_enemies()
 	phaseChange.emit(GameStates.GamePhases.PlayerDefense)
@@ -82,11 +82,12 @@ func _player_reaction(effects):
 	attacking_enemy.player_reaction(effects)
 	
 func _player_attack(attack):
-	print(attack.getName())
+	print(attack.get_name())
 
 
-func _ready() -> void:
+func start_combat() -> void:
 	player = Player.new()
+	add_child(player)
 	
 	player.dodge.connect(_player_reaction)
 	player.block.connect(_player_reaction)
@@ -103,6 +104,7 @@ func _ready() -> void:
 	phaseChange.connect(player.inputHandler._changeGamePhase)
 	phaseChange.connect(self._changePhase)
 	
+	phaseChange.emit(GameStates.GamePhases.PlayerDefense)
 	for i in range(2):
 		await attack_player()
 		print("===========")
@@ -111,8 +113,3 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	pass
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey:
-		if event.pressed and event.keycode == KEY_SPACE:
-			print("SPACE")

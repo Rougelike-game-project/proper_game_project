@@ -5,6 +5,7 @@ class_name Enemy
 var attack_gap_list: Array 															#list of every possible gap generated at the start of each attack randomly
 var attack_list: Array																#list of every possible attack the enemy has
 var previous_attack: Attack 														#stored last attack the enemy made
+var random = RandomNumberGenerator.new()
 
 @export var stats: enemy_stats														#statistics of an enemy
 var current_health: float
@@ -27,7 +28,6 @@ func _init() -> void:
 
 func calculate_points() -> Array:													#based on calculated cost and factors like current stamina, preference and chance to use an attack this will calculate how much points each attack will get, the one with the most points will become the attack enemy does
 	var point_list = []
-	var random = RandomNumberGenerator.new()
 	
 	for attack in attack_list:
 		attack_gap_list.clear()
@@ -36,10 +36,10 @@ func calculate_points() -> Array:													#based on calculated cost and fact
 			var curve_y: float = stats.gap_curve.sample_baked(random_x)
 			attack_gap_list.append(curve_y)
 		
-		for gap in attack_gap_list:
-			var cost = attack.calculate_cost(gap, previous_attack)
+		for gap_length in attack_gap_list:
+			var cost = attack.calculate_cost(gap_length, previous_attack)
 			var points = (attack.get("chance") * (current_stamina - cost)) / (stats.original_stamina * random.randf_range(0.4, 3))
-			point_list.append([gap, attack, points])
+			point_list.append([gap_length, attack, points])
 	
 	if point_list.is_empty():
 		return []
@@ -56,7 +56,7 @@ func calculate_points() -> Array:													#based on calculated cost and fact
 		if other_attack != best_attack[1]:
 			other_attack.change_chance(25)
 			
-	return point_list[0]
+	return best_attack
 
 
 func make_attack(attack_type):														#this will come from the game master and will make the attacker attack
